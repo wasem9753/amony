@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لأمونتي 🤍</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body{
+      background:#000;
+      color:#fff;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+    .card{
+      width:min(680px, 92vw);
+      padding:28px 18px;
+    }
+    .msg{
+      font-size: clamp(22px, 4.5vw, 36px);
+      line-height:1.6;
+      margin: 0 0 18px 0;
+      white-space: pre-line;
+    }
+    .hint{
+      opacity:.85;
+      font-size: clamp(14px, 2.8vw, 18px);
+      margin-top: 10px;
+    }
+    .btns{
+      margin-top: 22px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    button{
+      background:#fff;
+      color:#000;
+      border:0;
+      padding:12px 16px;
+      border-radius:12px;
+      font-size:16px;
+      cursor:pointer;
+    }
+    button:active{ transform: scale(.98); }
+    .ghost{
+      background: transparent;
+      color:#fff;
+      border:1px solid rgba(255,255,255,.35);
+    }
+    audio{ width: min(520px, 92vw); margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="text" class="msg"></div>
+    <div id="sub" class="hint"></div>
+
+    <div class="btns">
+      <button id="next">اضغطي هنا عشان تكملي</button>
+      <button id="back" class="ghost" style="display:none;">رجوع</button>
+    </div>
+
+    <!-- الصوت (لازم يكون الملف اسمه amna.mp3 وبنفس المجلد) -->
+    <audio id="song" src="amna.mp3" controls style="display:none;"></audio>
+  </div>
+
+  <script>
+    const pages = [
+      { t: "هاي امونتي🥹❤️", s: "اضغطي هنا عشان تكملي" },
+      { t: "احبك يروحي انتي ❤️😋", s: "" },
+      { t: "ما عاش لي يكون احسن منك يروحي❤️", s: "" },
+      { t: "بحبك يا كل دنيتي و عالمي و ربي لا يحرمني منك و من وجودك يا رب❤️❤️", s: "" },
+      { t: "اعشقك عشق ما حدا يعرفو غير ربي❤️", s: "شغّلي الأغنية 😌🎶" }
+    ];
+
+    let i = 0;
+    const text = document.getElementById("text");
+    const sub  = document.getElementById("sub");
+    const next = document.getElementById("next");
+    const back = document.getElementById("back");
+    const song = document.getElementById("song");
+
+    function render(){
+      text.textContent = pages[i].t;
+      sub.textContent  = pages[i].s || "";
+
+      back.style.display = i === 0 ? "none" : "inline-block";
+      next.textContent = (i === pages.length - 1) ? "إعادة من الأول" : "اضغطي هنا عشان تكملي";
+
+      // الصفحة الخامسة: اظهر الصوت وشغله
+      if(i === pages.length - 1){
+        song.style.display = "block";
+        // تشغيل (ممكن يحتاج تفاعل — الزر محسوب كتفاعل)
+        song.play().catch(()=>{});
+      }else{
+        song.pause();
+        song.currentTime = 0;
+        song.style.display = "none";
+      }
+    }
+
+    next.addEventListener("click", () => {
+      if(i === pages.length - 1) i = 0;
+      else i++;
+      render();
+    });
+
+    back.addEventListener("click", () => {
+      if(i > 0) i--;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
